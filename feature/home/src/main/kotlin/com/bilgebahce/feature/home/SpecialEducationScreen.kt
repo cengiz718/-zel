@@ -81,7 +81,7 @@ fun SpecialEducationScreen(onBack: () -> Unit) {
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton(onClick = onBack, modifier = Modifier.adaptiveClickable(onClick = onBack)) { Text("← Geri") }
+            OutlinedButton(onClick = onBack) { Text("← Geri") }
             Text("Özel Eğitim Bahçesi", style = MaterialTheme.typography.headlineMedium)
         }
         Spacer(Modifier.height(8.dp))
@@ -115,8 +115,8 @@ fun SpecialEducationScreen(onBack: () -> Unit) {
                 Text("🌟 Etkinlik tamamlandı!", style = MaterialTheme.typography.headlineMedium)
                 Text("Harika çaba! İsterseniz tekrar edebilir veya başka bir öğrenme alanı seçebilirsiniz.")
                 Spacer(Modifier.height(16.dp))
-                Button(onClick = { activityIndex = 0; selectedAnswer = -1; completed = false }, modifier = Modifier.adaptiveClickable { activityIndex = 0; selectedAnswer = -1; completed = false }) { Text("Tekrar et") }
-                OutlinedButton(onClick = { selectedTrack = -1; completed = false }, modifier = Modifier.adaptiveClickable { selectedTrack = -1; completed = false }) { Text("Diğer alanlar") }
+                Button(onClick = { activityIndex = 0; selectedAnswer = -1; completed = false }, ) { Text("Tekrar et") }
+                OutlinedButton(onClick = { selectedTrack = -1; completed = false }, ) { Text("Diğer alanlar") }
             } else {
                 val activity = track.activities[activityIndex]
                 Text(track.title, style = MaterialTheme.typography.titleLarge)
@@ -129,7 +129,7 @@ fun SpecialEducationScreen(onBack: () -> Unit) {
                         activity.options.forEachIndexed { index, option ->
                             OutlinedButton(
                                 onClick = { selectedAnswer = index },
-                                modifier = Modifier.fillMaxWidth().adaptiveClickable { selectedAnswer = index },
+                                modifier = Modifier.fillMaxWidth(),
                                 enabled = selectedAnswer < 0
                             ) { Text(option, style = MaterialTheme.typography.titleMedium) }
                         }
@@ -154,7 +154,7 @@ fun SpecialEducationScreen(onBack: () -> Unit) {
                     }
                 }
                 Spacer(Modifier.height(12.dp))
-                OutlinedButton(onClick = { selectedTrack = -1 }, modifier = Modifier.adaptiveClickable { selectedTrack = -1 }) { Text("Öğrenme alanlarına dön") }
+                OutlinedButton(onClick = { selectedTrack = -1 }, ) { Text("Öğrenme alanlarına dön") }
             }
         }
     }
