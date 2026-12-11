@@ -41,6 +41,7 @@ import com.bilgebahce.core.ui.DeviceUtils
 import com.bilgebahce.core.ui.adaptiveClickable
 import com.bilgebahce.feature.games.GamesScreen
 import com.bilgebahce.feature.home.HomeScreen
+import com.bilgebahce.feature.home.SpecialEducationScreen
 import com.bilgebahce.feature.lesson.LessonScreen
 import com.bilgebahce.feature.parent.ParentScreen
 import com.bilgebahce.feature.profile.ProfileScreen
@@ -141,7 +142,8 @@ private fun BilgeNavHost() {
                         popUpTo("profile") { inclusive = false }
                     }
                 },
-                onOpenParentPanel = { navController.navigate("parent") }
+                onOpenParentPanel = { navController.navigate("parent") },
+                onOpenSpecialEducation = { navController.navigate("special-education") }
             )
         }
         composable("home") {
@@ -160,6 +162,9 @@ private fun BilgeNavHost() {
             val subjectName = backStackEntry.arguments?.getString("subject") ?: Subject.MATH.name
             val subject = Subject.valueOf(subjectName)
             LessonScreen(subject = subject, onBack = { navController.popBackStack() })
+        }
+        composable("special-education") {
+            SpecialEducationScreen(onBack = { navController.popBackStack() })
         }
         composable("games") {
             GamesScreen(onBack = { navController.popBackStack() })
