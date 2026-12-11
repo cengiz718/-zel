@@ -112,6 +112,7 @@ fun HomeScreen(
     onOpenRewards: () -> Unit,
     onSwitchProfile: () -> Unit,
     onOpenParentPanel: () -> Unit,
+    onOpenSpecialEducation: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -246,6 +247,14 @@ fun HomeScreen(
                     emoji = "🎈",
                     color = BilgeColors.WarmAmber,
                     onClick = onOpenGames
+                )
+            }
+            item {
+                SubjectTile(
+                    title = "Özel Eğitim Bahçesi",
+                    emoji = "🌈",
+                    color = Color(0xFF7E57C2),
+                    onClick = onOpenSpecialEducation
                 )
             }
         }
