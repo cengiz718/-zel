@@ -143,12 +143,6 @@ fun SpecialEducationScreen(onBack: () -> Unit) {
                                         selectedAnswer = -1
                                     } else completed = true
                                 },
-                                modifier = Modifier.adaptiveClickable {
-                                    if (activityIndex + 1 < track.activities.size) {
-                                        activityIndex++
-                                        selectedAnswer = -1
-                                    } else completed = true
-                                }
                             ) { Text(if (activityIndex + 1 < track.activities.size) "Sonraki etkinlik" else "Bitir") }
                         }
                     }
