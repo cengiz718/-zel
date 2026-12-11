@@ -142,8 +142,7 @@ private fun BilgeNavHost() {
                         popUpTo("profile") { inclusive = false }
                     }
                 },
-                onOpenParentPanel = { navController.navigate("parent") },
-                onOpenSpecialEducation = { navController.navigate("special-education") }
+                onOpenParentPanel = { navController.navigate("parent") }
             )
         }
         composable("home") {
@@ -152,7 +151,8 @@ private fun BilgeNavHost() {
                 onOpenGames = { navController.navigate("games") },
                 onOpenRewards = { navController.navigate("rewards") },
                 onSwitchProfile = { navController.navigate("profile") },
-                onOpenParentPanel = { navController.navigate("parent") }
+                onOpenParentPanel = { navController.navigate("parent") },
+                onOpenSpecialEducation = { navController.navigate("special-education") }
             )
         }
         composable(
